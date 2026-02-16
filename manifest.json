@@ -1,0 +1,16 @@
+{
+    "name": "For KAIN ❤️",
+    "short_name": "KAIN ❤️",
+    "start_url": ".",
+    "display": "standalone",
+    "background_color": "#0d001a",
+    "theme_color": "#0d001a",
+    "icons": [
+      {
+        "src": "photo.jpg",
+        "sizes": "192x192",
+        "type": "image/jpeg"
+      }
+    ]
+  }
+  
