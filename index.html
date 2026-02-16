@@ -34,18 +34,53 @@
       position: relative;
     }
 
-    /* Subtle starfield */
+    /* Subtle starfield + twinkle */
     body::before {
       content: '';
       position: fixed;
       inset: 0;
       background-image:
-        radial-gradient(2px 2px at 20% 30%, rgba(255,200,255,0.3), transparent),
-        radial-gradient(2px 2px at 60% 70%, rgba(255,100,255,0.2), transparent),
-        radial-gradient(1px 1px at 80% 10%, rgba(255,255,255,0.4), transparent);
-      background-size: 200px 200px, 300px 300px, 150px 150px;
+        radial-gradient(2px 2px at 20% 30%, rgba(255,200,255,0.4), transparent),
+        radial-gradient(2px 2px at 60% 70%, rgba(255,100,255,0.25), transparent),
+        radial-gradient(1px 1px at 80% 10%, rgba(255,255,255,0.5), transparent),
+        radial-gradient(2px 2px at 40% 80%, rgba(255,180,255,0.3), transparent),
+        radial-gradient(1px 1px at 90% 50%, rgba(255,255,255,0.35), transparent);
+      background-size: 200px 200px, 300px 300px, 150px 150px, 250px 250px, 180px 180px;
+      animation: starTwinkle 4s ease-in-out infinite;
       pointer-events: none;
       z-index: 0;
+    }
+
+    @keyframes starTwinkle {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.7; }
+    }
+
+    /* Soft glowing orbs */
+    .bg-orbs {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .bg-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.25;
+      animation: orbFloat 20s ease-in-out infinite;
+    }
+
+    .bg-orb-1 { width: 300px; height: 300px; background: radial-gradient(circle, rgba(255,77,240,0.4) 0%, transparent 70%); left: -10%; top: 10%; animation-delay: 0s; }
+    .bg-orb-2 { width: 250px; height: 250px; background: radial-gradient(circle, rgba(180,80,255,0.35) 0%, transparent 70%); right: -5%; top: 50%; animation-delay: -7s; animation-duration: 18s; }
+    .bg-orb-3 { width: 200px; height: 200px; background: radial-gradient(circle, rgba(255,150,255,0.3) 0%, transparent 70%); left: 40%; bottom: -5%; animation-delay: -14s; animation-duration: 22s; }
+
+    @keyframes orbFloat {
+      0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.2; }
+      33% { transform: translate(30px, -20px) scale(1.1); opacity: 0.3; }
+      66% { transform: translate(-20px, 15px) scale(0.95); opacity: 0.25; }
     }
 
     /* Ambient floating hearts layer */
@@ -59,8 +94,8 @@
 
     .bg-heart {
       position: absolute;
-      font-size: 18px;
-      opacity: 0.15;
+      font-size: 20px;
+      opacity: 0.22;
       animation: floatDrift 12s ease-in-out infinite;
     }
 
@@ -91,9 +126,58 @@
     .container {
       text-align: center;
       z-index: 2;
-      max-width: 420px;
+      max-width: 440px;
       padding: 1.5rem;
       transition: opacity 0.5s ease;
+    }
+
+    .main-card {
+      background: linear-gradient(165deg, rgba(26,0,45,0.85) 0%, rgba(15,0,30,0.9) 100%);
+      backdrop-filter: blur(20px);
+      border-radius: 28px;
+      padding: 2rem 1.75rem;
+      border: 1px solid rgba(255,77,240,0.2);
+      box-shadow: 0 25px 60px rgba(0,0,0,0.4), 0 0 80px rgba(255,77,240,0.08), inset 0 1px 0 rgba(255,255,255,0.06);
+      animation: cardGlow 5s ease-in-out infinite;
+    }
+
+    @keyframes cardGlow {
+      0%, 100% { box-shadow: 0 25px 60px rgba(0,0,0,0.4), 0 0 60px rgba(255,77,240,0.06), inset 0 1px 0 rgba(255,255,255,0.06); }
+      50% { box-shadow: 0 25px 60px rgba(0,0,0,0.4), 0 0 90px rgba(255,77,240,0.12), inset 0 1px 0 rgba(255,255,255,0.08); }
+    }
+
+    .hero-frame {
+      position: relative;
+      width: 100px;
+      height: 100px;
+      margin: 0 auto 1.25rem;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 3px solid rgba(255,77,240,0.4);
+      box-shadow: 0 0 30px rgba(255,77,240,0.25), inset 0 0 20px rgba(0,0,0,0.3);
+      animation: framePulse 3s ease-in-out infinite;
+      background: linear-gradient(145deg, #1a0030 0%, #0d001a 100%);
+    }
+
+    .hero-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-placeholder {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    @keyframes framePulse {
+      0%, 100% { box-shadow: 0 0 30px rgba(255,77,240,0.25), inset 0 0 20px rgba(0,0,0,0.3); border-color: rgba(255,77,240,0.4); }
+      50% { box-shadow: 0 0 45px rgba(255,77,240,0.4), inset 0 0 20px rgba(0,0,0,0.3); border-color: rgba(255,77,240,0.6); }
     }
 
     .container.animate-in .container-title {
@@ -143,11 +227,19 @@
       50% { transform: translateY(-4px); }
     }
 
-    .container > p {
+    .container-subtitle {
       font-weight: 300;
       opacity: 0.9;
-      margin-bottom: 1.5rem;
+      margin-bottom: 1.25rem;
       font-size: 1rem;
+    }
+
+    .card-divider {
+      width: 60px;
+      height: 2px;
+      margin: 0 auto 1.5rem;
+      background: linear-gradient(90deg, transparent, rgba(255,77,240,0.5), transparent);
+      border-radius: 2px;
     }
 
     .btn-wrap {
@@ -234,11 +326,47 @@
       animation: fadeIn 0.6s ease;
     }
 
-    .password-screen h2 {
+    .password-card {
+      background: linear-gradient(165deg, rgba(26,0,45,0.9) 0%, rgba(15,0,30,0.95) 100%);
+      backdrop-filter: blur(24px);
+      border-radius: 28px;
+      padding: 2.25rem 2rem;
+      border: 1px solid rgba(255,77,240,0.25);
+      box-shadow: 0 30px 70px rgba(0,0,0,0.5), 0 0 60px rgba(255,77,240,0.1), inset 0 1px 0 rgba(255,255,255,0.08);
+      text-align: center;
+      max-width: 320px;
+      width: 100%;
+      position: relative;
+      animation: passwordCardIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.2s both;
+    }
+
+    .password-card::before {
+      content: '❤️';
+      position: absolute;
+      top: -14px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 28px;
+      filter: drop-shadow(0 0 12px rgba(255,77,240,0.5));
+      animation: heartFloat 2s ease-in-out infinite;
+    }
+
+    @keyframes heartFloat {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(-5px); }
+    }
+
+    @keyframes passwordCardIn {
+      from { opacity: 0; transform: scale(0.9) translateY(20px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .password-card h2 {
       font-family: 'Cormorant Garamond', serif;
       font-size: clamp(1.5rem, 4vw, 1.9rem);
       font-weight: 600;
       margin-bottom: 1.25rem;
+      margin-top: 0.5rem;
       color: #fff;
       text-shadow: 0 0 30px rgba(255, 77, 240, 0.4);
       animation: titleGlow 2.5s ease-in-out infinite;
@@ -249,7 +377,7 @@
       50%      { text-shadow: 0 0 40px rgba(255, 77, 240, 0.6), 0 0 70px rgba(255, 77, 240, 0.25); }
     }
 
-    .password-screen input {
+    .password-card input {
       padding: 14px 20px;
       border-radius: 999px;
       border: 1px solid rgba(255, 77, 240, 0.4);
@@ -263,17 +391,17 @@
       transition: border-color 0.2s, box-shadow 0.2s;
     }
 
-    .password-screen input::placeholder {
+    .password-card input::placeholder {
       color: rgba(255,255,255,0.4);
     }
 
-    .password-screen input:focus {
+    .password-card input:focus {
       outline: none;
       border-color: #ff4df0;
       box-shadow: 0 0 20px rgba(255, 77, 240, 0.2);
     }
 
-    .password-screen .error-msg {
+    .password-card .error-msg {
       color: #ff6b9d;
       font-size: 0.9rem;
       margin-top: 0.5rem;
@@ -319,7 +447,7 @@
     .modal-content {
       background: linear-gradient(160deg, #120018 0%, #1a0025 100%);
       padding: 2rem;
-      border-radius: 20px;
+      border-radius: 24px;
       text-align: center;
       max-width: 380px;
       width: 100%;
@@ -327,6 +455,19 @@
       box-shadow: 0 0 60px rgba(255, 77, 240, 0.1), inset 0 1px 0 rgba(255,255,255,0.05);
       animation: modalGlow 3s ease-in-out infinite 0.5s;
       min-height: 140px;
+      position: relative;
+    }
+
+    .modal-content::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60px;
+      height: 3px;
+      border-radius: 3px;
+      background: linear-gradient(90deg, transparent, rgba(255,77,240,0.6), transparent);
     }
 
     .modal.show .modal-content.modal-bounce {
@@ -480,14 +621,15 @@
     }
 
     .game-box {
-      background: linear-gradient(160deg, #1a0025 0%, #120018 100%);
-      border: 1px solid rgba(255, 77, 240, 0.3);
-      border-radius: 20px;
+      background: linear-gradient(165deg, rgba(26,0,45,0.95) 0%, rgba(18,0,30,0.98) 100%);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 77, 240, 0.35);
+      border-radius: 24px;
       padding: 1.75rem;
       max-width: 380px;
       width: 100%;
       text-align: center;
-      box-shadow: 0 0 50px rgba(255, 77, 240, 0.15);
+      box-shadow: 0 25px 60px rgba(0,0,0,0.4), 0 0 60px rgba(255,77,240,0.12), inset 0 1px 0 rgba(255,255,255,0.06);
     }
 
     .game-box h3 {
@@ -578,6 +720,12 @@
 </head>
 <body>
 
+  <div class="bg-orbs">
+    <div class="bg-orb bg-orb-1"></div>
+    <div class="bg-orb bg-orb-2"></div>
+    <div class="bg-orb bg-orb-3"></div>
+  </div>
+
   <div class="bg-hearts" id="bgHearts" aria-hidden="true">
     <span class="bg-heart">❤️</span>
     <span class="bg-heart">💕</span>
@@ -592,19 +740,26 @@
   </div>
 
   <div class="password-screen" id="passwordScreen">
-    <h2>Enter Our Secret Word ❤️</h2>
-    <input type="password" id="passwordInput" placeholder="Secret word" autocomplete="off" aria-label="Secret password">
-    <button type="button" onclick="checkPassword()" id="unlockBtn">Unlock</button>
-    <p class="error-msg" id="passwordError" aria-live="polite"></p>
+    <div class="password-card">
+      <h2>Enter Our Secret Word ❤️</h2>
+      <input type="password" id="passwordInput" placeholder="Secret word" autocomplete="off" aria-label="Secret password">
+      <button type="button" onclick="checkPassword()" id="unlockBtn">Unlock</button>
+      <p class="error-msg" id="passwordError" aria-live="polite"></p>
+    </div>
   </div>
 
   <div class="unlock-burst" id="unlockBurst" aria-hidden="true"></div>
 
   <div class="container" id="mainContent" style="display: none;">
-    <h1 class="container-title">Hi KAIN ❤️</h1>
-    <p class="container-subtitle">I made this for you, Baby.</p>
-
-    <div class="btn-wrap">
+    <div class="main-card">
+      <div class="hero-frame" id="heroFrame">
+        <img src="photo.jpg" alt="Us" id="heroPhoto" onerror="this.style.display='none'; document.getElementById('heroPlaceholder').style.display='flex';">
+        <span class="hero-placeholder" id="heroPlaceholder" style="display:none;position:absolute;inset:0;align-items:center;justify-content:center;font-size:2.8rem;opacity:0.9;">❤️</span>
+      </div>
+      <h1 class="container-title">Hi KAIN ❤️</h1>
+      <p class="container-subtitle">I made this for you, Baby.</p>
+      <div class="card-divider"></div>
+      <div class="btn-wrap">
       <button type="button" onclick="openMessage(0)">💔 When you're sad</button>
       <button type="button" onclick="openMessage(1)">🌙 Can't sleep</button>
       <button type="button" onclick="openMessage(2)">💭 Miss me</button>
@@ -612,6 +767,7 @@
       <button type="button" onclick="openMessage(4)">💖 Feel loved</button>
       <button type="button" id="finalBtn" class="locked">🔐 Final Message</button>
       <button type="button" onclick="openLoveGame()">🎮 Love Game</button>
+      </div>
     </div>
   </div>
 
